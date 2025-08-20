@@ -1,0 +1,12 @@
+.contact-btn{
+    @apply md:px-9 md:py-3.5 px-4 py-1  max-w-[179px] max-h-[52px] leading-[24px] text-nowrap justify-center items-center md:font-extrabold font-semibold tracking-widest border-[0.5px] border-light-50  rounded-[40px] text-xs;
+    
+      &:hover {
+        @apply bg-primary !text-dark-100;
+      }
+}
+
+.social-links {
+  @apply flex items-center flex-col justify-center w-[40px] h-[40px]  hover:text-light p-2 rounded-full;
+
+}

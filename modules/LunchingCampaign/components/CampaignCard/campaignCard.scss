@@ -1,0 +1,50 @@
+
+
+@media (width >= 1024px) {
+    .ticket-bg-success::before {
+        content: "";
+        background-image: url("/images/campaign/ticketCard.svg");
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;   
+    }
+
+    .ticket-bg {
+        background-image: url("/images/campaign/ticketCard.svg");
+   
+    }
+}
+
+.ticket-bg {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+@media (width < 1024px) {
+    .ticket-bg-success {
+        border: 0.5px solid #FFF;
+        transition: all 0.1s ease;
+        border-radius: 16px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .ticket-bg {
+    border: 0.5px solid #FFF;
+    transition: all 0.1s ease;
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   
+    }
+
+    .vertical-logo {
+        display:none !important;
+    }
+}

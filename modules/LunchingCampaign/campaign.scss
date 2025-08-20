@@ -1,0 +1,19 @@
+.chat-bubble {
+  display: none;
+}
+
+.chat-bubble-mobile {
+  display: flex;
+}
+
+@media (width >= 1160px) {
+  .chat-bubble {
+    display: flex;
+  }
+
+  .chat-bubble-mobile {
+    display: none;
+  }
+}
+
+

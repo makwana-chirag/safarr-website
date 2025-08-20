@@ -1,0 +1,19 @@
+services:
+  safarr-website:
+    container_name: ${NAME}
+    image: ${DOCKER_COMPOSE_IMAGE_NAME}
+    ports:
+      - 127.0.0.1:${DOCKER_PORT}:3000
+    networks:
+      - default
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: "500M"
+
+networks:
+  default:
+    name: ${NAME}
+    driver: bridge
+    external: true

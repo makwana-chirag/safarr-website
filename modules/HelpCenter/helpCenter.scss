@@ -1,0 +1,7 @@
+.tag-btn {
+    @apply px-8 py-4 justify-center whitespace-pre w-[253px] md:h-[80px] h-auto items-center font-semibold tracking-tight text-light-50 border-[1px] border-grey-100 bg-transparent rounded-[12px] text-base leading-[20px];
+
+    &:hover {
+      @apply border-light-50 !text-light border-[1.5px];
+    }
+}

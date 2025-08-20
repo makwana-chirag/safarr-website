@@ -1,0 +1,17 @@
+.line-container-header {
+  display: flex;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  width: 100%; 
+  overflow-x: hidden;
+}
+
+.line-header {
+  width: 100%;
+  max-width: 100%; 
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgb(156 163 175 / 25%), transparent);
+  position: relative;
+  box-sizing: border-box; 
+}

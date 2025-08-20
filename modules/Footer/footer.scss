@@ -1,0 +1,21 @@
+
+
+.footer-section {
+    @apply flex flex-col items-center lg:flex-row lg:items-start gap-5 text-center md:text-start justify-between py-10 text-sm;
+
+    .social-links {
+      @apply flex items-center justify-center w-[40px] h-[40px] hover:bg-primary hover:text-light p-2 rounded-full;
+    }
+  }
+
+  .play-store-btn {
+    @apply w-[130px] h-[43.33px] inline-flex items-center justify-center text-start border-2  border-grey rounded-md gap-2;
+
+    border-color: #d9d9d9 #d9d9d9 #bfbfbf;
+    color: var(--default);
+
+    &:hover {
+      border-color: #d9d9d9 #d9d9d9 #bfbfbf;
+      color: var(--default);
+    }
+  }

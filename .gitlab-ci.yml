@@ -1,0 +1,37 @@
+stages:
+  - sonarqube-scan
+  - megalinter-scan
+
+sonarqube-check:
+  stage: sonarqube-scan
+  image:
+    name: sonarsource/sonar-scanner-cli:5.0.1 # Use the provided tag
+    entrypoint: [""]
+  variables:
+    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar" # Defines the location of the analysis task cache
+    GIT_DEPTH: "0"
+  cache:
+    key: "${CI_JOB_NAME}"
+    paths:
+      - .sonar/cache
+  script:
+    - sonar-scanner -Dsonar.qualitygate.wait=true
+  allow_failure: true
+  rules:
+    - if: $CI_COMMIT_BRANCH == 'main' || $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_BRANCH == 'master' || $CI_PIPELINE_SOURCE == 'merge_request_event'
+
+megalinter-check:
+  stage: megalinter-scan
+  image: oxsecurity/megalinter:latest # Select the image variant based on your project's language requirements.
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+  script: ["true"] # if script: ["true"] doesn't work, you may try -> script: [ "/bin/bash /entrypoint.sh" ]
+  variables:
+    DEFAULT_WORKSPACE: "$CI_PROJECT_DIR"
+    MEGALINTER_CONFIG: "${CI_PROJECT_DIR}/.mega-linter.yml"
+  artifacts:
+    when: always
+    paths:
+      - megalinter-reports
+    expire_in: 1 week

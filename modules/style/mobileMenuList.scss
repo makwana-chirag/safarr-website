@@ -1,0 +1,46 @@
+.header-tab-popup {
+  @apply absolute top-[65px] h-auto -left-8 -right-8 bg-white shadow-lg;
+
+  box-shadow: 0 15px 30px -5px rgb(0 0 0 / 7%);
+
+  .btn-wrapper {
+    @apply relative bg-dark-50 text-primary text-base z-50;
+
+    .tab-list {
+      @apply flex flex-col px-[20px];
+
+      li {
+        @apply px-5 pl-5;
+
+        &:last-child {
+          @apply border-b-0;
+        }
+
+        a {
+          @apply flex p-2 border-b border-b-grey-50;
+
+          .active {
+            @apply bg-primary text-white;
+          }
+
+          &:hover {
+            @apply bg-primary-rgba-10;
+          }
+        }
+      }
+    }
+  }
+
+  .download-btn-container {
+    @apply flex justify-center items-center py-4 bg-dark-50 font-light;
+
+    .download-btn {
+      @apply font-outfit px-4 py-2 justify-center w-[150px] h-[40px] leading-[15px] items-center font-semibold whitespace-pre text-dark-50 border-[0.5px] border-light-50 bg-primary bg-none rounded-[40px] text-[14px] cursor-not-allowed;
+
+      &:hover {
+        @apply bg-green-300 !text-light;
+      }
+    }
+
+  }
+}

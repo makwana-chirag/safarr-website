@@ -1,0 +1,7 @@
+.book-btn{
+    @apply md:px-8 md:py-[14px] py-[10px] px-5 justify-center items-center font-semibold tracking-tight text-dark-50 border-[0.5px] border-light-50 bg-primary rounded-[40px] text-base leading-[20px];
+
+    &:hover {
+      @apply border-light-50;
+    }   
+}

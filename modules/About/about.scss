@@ -1,0 +1,18 @@
+.card-gradient {
+  border: 1px solid transparent;
+  transition: all 0.1s ease;
+  border-radius: 16px;
+  background: linear-gradient(#292929 , #292929) padding-box, linear-gradient(45deg, white,grey , rgb(66 62 62)) border-box;
+}
+
+.greenlight-btn{
+  @apply md:px-5 px-1 md:py-4 py-0 justify-center md:w-[255px] md:h-[68px] w-[150px] h-[42px] items-center md:font-semibold font-medium tracking-tight text-light-50 border-[1.5px] border-light-50 bg-green-300 rounded-[12px] md:text-2xl text-base leading-[36px];
+
+  &:hover {
+    @apply bg-primary !text-dark-50;
+  }
+}
+
+.disabled {
+cursor: not-allowed !important;
+}

@@ -1,0 +1,12 @@
+.book-btn{
+    @apply px-8 py-[14px] justify-center items-center font-semibold tracking-tight text-dark-50 border-[0.5px] border-light-50 bg-primary rounded-[40px] text-base leading-[20px];
+
+    &:hover {
+      @apply border-light-50;
+    }   
+}
+
+.resend-btn {
+  @apply border rounded-[8px] py-[4px] px-[10px] bg-transparent border-grey-200 text-grey-50 text-[12px] font-normal leading-[18px];
+
+}

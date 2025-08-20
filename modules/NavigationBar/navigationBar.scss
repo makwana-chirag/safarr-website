@@ -1,0 +1,52 @@
+.header-section {
+  @apply mx-auto flex flex-row justify-between py-3.5 items-center;
+
+    a {
+      @apply hover:text-primary;
+    }
+  
+    .header-social-links {
+      @apply flex items-center justify-center hover:bg-primary hover:text-light p-2 rounded-full;
+    }
+  }
+  
+  .header-main-section {
+    @apply  fixed w-full h-[70px] md:h-[85px] top-0 z-50;
+
+    transition: all 0.4s ease;
+  }
+  
+  .header-main-section.hidden {
+    transform: translateY(-100%);
+  }
+  
+  .app-button {
+    @apply px-2 py-3.5 font-outfit justify-center w-[150px] h-[52px] leading-[24px] items-center font-semibold whitespace-pre text-white border-[0.5px] border-light-50 bg-transparent bg-none rounded-[40px] text-base;
+    
+      &:hover {
+        @apply bg-green-300 !text-light;
+      }
+  }
+
+  .disabled {
+    cursor: not-allowed ;
+    pointer-events: none;
+    opacity: 0.5; 
+  }
+  
+  .coming-soon {
+    @apply md:text-base text-xs font-bold font-comfortaa leading-[17.84px] !my-0; 
+
+    animation: color-change 2s infinite;
+  }
+  
+  @keyframes color-change {
+    0%, 29% { color: #C32B3D; }     
+    30%, 62% { color: #fff200; } 
+    63%, 100% { color: #00a750; }
+  }
+  
+
+  .download-btn-contain {
+    @apply max-w-[281px] items-center justify-end  lg:flex hidden;
+  }

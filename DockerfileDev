@@ -1,0 +1,57 @@
+FROM node:21-alpine3.19 AS builder
+
+RUN corepack enable
+
+RUN apk add --no-cache bash curl && curl -1sLf \
+    'https://dl.cloudsmith.io/public/infisical/infisical-cli/setup.alpine.sh' | bash \
+    && apk add infisical=0.22.3
+
+RUN apk add --update --no-cache python3 make g++ \
+    && rm -rf /var/cache/apk/*
+
+WORKDIR /app
+
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm store prune  
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
+
+COPY . .
+ARG INFISICAL_API_URL=${INFISICAL_API_URL}
+ARG INFISICAL_TOKEN=${INFISICAL_TOKEN}
+ARG ENV=$INFISICAL_ENV
+ARG PROJECT_ID=${PROJECT_ID}
+
+ADD "https://www.random.org/cgi-bin/randbyte?nbytes=10&format=h" skipcache
+RUN infisical export --token=$INFISICAL_TOKEN --domain=$INFISICAL_API_URL --projectId=${PROJECT_ID} --env=${ENV} > .env
+
+RUN pnpm run build
+
+FROM node:21-alpine3.19
+
+RUN corepack enable
+
+RUN apk --update --no-cache add curl
+
+USER node
+WORKDIR /app
+
+# COPY --from=builder /app/node_modules node_modules
+# COPY --from=builder /app/public public
+# COPY --from=builder /app/.next .next
+# COPY --from=builder /app/package.json package.json
+# COPY --from=builder /app/pnpm-lock.yaml pnpm-lock.yaml
+# COPY --from=builder /app/next.config.mjs next.config.mjs
+
+# for standalone application
+COPY --from=builder /app/build /app/build
+COPY --from=builder /app/node_modules /app/node_modules
+COPY --from=builder /app/public /app/public
+COPY --from=builder /app/package.json /app/package.json
+COPY --from=builder /app/.env /app/.env
+
+# Healthcheck for the Remix app
+HEALTHCHECK --interval=10s --timeout=3s --start-period=10s \
+    CMD curl --fail http://localhost:3000 || exit 1
+
+# Command to start Remix server
+CMD ["pnpm", "start"]

@@ -1,0 +1,28 @@
+.custom-svg-1 {
+    @apply -top-[555.359px] -right-[989px] absolute xl:-top-[587.859px] xl:-right-[275.25px] md:-top-[522.297px] md:-right-[885.5px];
+  }
+
+  .custom-el {
+    @apply hidden absolute minmd:block border-4 border-solid;
+  }
+  
+  .custom-el-circle {
+    border-radius: 50%;
+  }
+  
+  .custom-el-rounded-rectangle {
+    border-radius: 4px;
+  }
+  
+  .custom-el-blur-1 {
+    filter: blur(1px);
+  }
+  
+  .custom-el-blur-2 {
+    filter: blur(2px);
+  }
+
+  .custom-rotate-45 {
+    transform: rotate(45deg);
+  }
+  

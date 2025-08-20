@@ -1,0 +1,17 @@
+
+
+  .left-section-container {
+    @apply flex flex-col gap-5  md:gap-10 text-center max-w-[855px] lg:text-start flex-initial mlg:w-full;
+
+  
+    .app-btn {
+      @apply px-7 py-3.5  max-w-[179px] max-h-[52px] leading-[24px] text-nowrap justify-center items-center font-extrabold tracking-widest border-[0.5px] border-light-50  rounded-[40px] text-sm;
+
+    box-shadow: rgb(255 255 255) 0 -17px 15px -25px inset;
+    
+      &:hover {
+        @apply bg-primary !text-black;
+      }
+    }
+  }
+

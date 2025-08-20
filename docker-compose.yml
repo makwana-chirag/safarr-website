@@ -1,0 +1,20 @@
+services:
+  safarr-website:
+    container_name: "${NAME}"
+    image: "${DOCKER_COMPOSE_IMAGE_NAME}"
+    ports:
+      - "127.0.0.1:${DOCKER_PORT}:3000"
+    env_file:
+      - .env
+    networks:
+      - default
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: "500M"
+
+networks:
+  default:
+    name: "safarr-prod"
+    driver: bridge

@@ -1,0 +1,14 @@
+.success-card{
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    backdrop-filter: blur(20px);
+}
+
+
+@media (width >= 995px) {
+    .success-card {
+        background-image: url("/images/campaign/welcomeCard.svg");
+   
+    }
+}

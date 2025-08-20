@@ -1,0 +1,7 @@
+.download-btn{
+    @apply px-6 py-[12px] justify-center items-center font-semibold text-dark-50 border-[0.5px] border-light-50 bg-primary rounded-[40px] text-base leading-[24px];
+
+    &:hover {
+      @apply border-light-100;
+    }   
+}
